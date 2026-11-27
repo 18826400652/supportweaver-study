@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="rs-f-title rs-f-desc">
+  <title id="rs-f-title">04 运行时状态、预算与访问边界</title>
+  <desc id="rs-f-desc">详细展示入口与访问、调度与预算、持久化与取消三层运行时保护机制及其关键组件。</desc>
+  <defs>
+    <marker id="rs-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f5f0e6"/>
+  <rect x="24" y="24" width="1152" height="672" rx="22" fill="none" stroke="#d8cfbe" stroke-dasharray="10 7"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="48" y="72" font-size="30" font-weight="700" fill="#241f19">04 运行时状态、预算与访问边界</text>
+    <text x="48" y="102" font-size="15" fill="#6b6155">从入口鉴权、并发与调用预算到 RunStore 持久化与优雅排空，形成三道运行时防线</text>
+
+    <!-- LAYER 01 -->
+    <g>
+      <rect x="48" y="132" width="1104" height="146" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="48" y="132" width="10" height="146" rx="5" fill="#3b5b7a"/>
+      <text x="78" y="166" font-size="13" font-weight="700" letter-spacing="1.5" fill="#3b5b7a">LAYER 01 · 入口与访问边界</text>
+      <text x="78" y="196" font-size="20" font-weight="700" fill="#241f19">先验权限，再放行请求</text>
+      <text x="78" y="224" font-size="13" fill="#4a4238">在调度器分配资源前完成归属与范围检查</text>
+
+      <rect x="456" y="152" width="330" height="106" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="476" y="182" font-size="14.5" font-weight="700" fill="#241f19">verify_conversation_prefix_access</text>
+      <text x="476" y="208" font-size="12.5" fill="#4a4238">校验调用方是否具备该会话前缀的读写权限</text>
+      <text x="476" y="232" font-size="12.5" fill="#6b6155">越权访问在入口层直接拒绝</text>
+
+      <rect x="804" y="152" width="326" height="106" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="824" y="182" font-size="14.5" font-weight="700" fill="#241f19">scope + grants 授予收紧</text>
+      <text x="824" y="208" font-size="12.5" fill="#4a4238">将请求携带的 scope 与文档 grants 绑定到上下文</text>
+      <text x="824" y="232" font-size="12.5" fill="#6b6155">检索工具只能读取授权范围内的知识片段</text>
+    </g>
+
+    <line x1="600" y1="278" x2="600" y2="306" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#rs-f-arrow)"/>
+
+    <!-- LAYER 02 -->
+    <g>
+      <rect x="48" y="312" width="1104" height="156" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="48" y="312" width="10" height="156" rx="5" fill="#b07a24"/>
+      <text x="78" y="346" font-size="13" font-weight="700" letter-spacing="1.5" fill="#b07a24">LAYER 02 · 调度与预算控制</text>
+      <text x="78" y="376" font-size="20" font-weight="700" fill="#241f19">并发、超时与账本上限</text>
+      <text x="78" y="404" font-size="13" fill="#4a4238">防止长尾请求与异常重试耗尽模型与检索配额</text>
+
+      <rect x="456" y="332" width="214" height="116" rx="12" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
+      <text x="474" y="362" font-size="15" font-weight="700" fill="#b07a24">并发与超时</text>
+      <text x="474" y="388" font-size="12.5" fill="#241f19">• 全局并发槽位限制</text>
+      <text x="474" y="410" font-size="12.5" fill="#4a4238">• 单请求超时保护</text>
+      <text x="474" y="432" font-size="12.5" fill="#4a4238">• 单次运行总期限</text>
+
+      <rect x="688" y="332" width="214" height="116" rx="12" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
+      <text x="706" y="362" font-size="15" font-weight="700" fill="#b07a24">生成与检索额度</text>
+      <text x="706" y="388" font-size="12.5" fill="#241f19">• 生成调用次数上限</text>
+      <text x="706" y="410" font-size="12.5" fill="#4a4238">• 检索轮次预算封顶</text>
+      <text x="706" y="432" font-size="12.5" fill="#4a4238">• 澄清出口零额度消耗</text>
+
+      <rect x="920" y="332" width="210" height="116" rx="12" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
+      <text x="938" y="362" font-size="15" font-weight="700" fill="#b07a24">物理请求账本</text>
+      <text x="938" y="388" font-size="12.5" fill="#241f19">• 逐次记录真实请求</text>
+      <text x="938" y="410" font-size="12.5" fill="#4a4238">• 暴露隐性重试次数</text>
+      <text x="938" y="432" font-size="12.5" fill="#4a4238">• 为评测与排障留证</text>
+    </g>
+
+    <line x1="600" y1="468" x2="600" y2="496" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#rs-f-arrow)"/>
+
+    <!-- LAYER 03 -->
+    <g>
+      <rect x="48" y="502" width="1104" height="146" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="48" y="502" width="10" height="146" rx="5" fill="#2f6f63"/>
+      <text x="78" y="536" font-size="13" font-weight="700" letter-spacing="1.5" fill="#2f6f63">LAYER 03 · 持久化与取消收尾</text>
+      <text x="78" y="566" font-size="20" font-weight="700" fill="#241f19">状态机、冲突检测与排空</text>
+      <text x="78" y="594" font-size="13" fill="#4a4238">确保可查询 run_id 状态并在取消时干净收尾</text>
+
+      <rect x="456" y="522" width="214" height="106" rx="12" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
+      <text x="474" y="552" font-size="15" font-weight="700" fill="#2f6f63">RunStore</text>
+      <text x="474" y="578" font-size="12.5" fill="#241f19">SQLite 持久化运行状态</text>
+      <text x="474" y="602" font-size="12.5" fill="#4a4238">支持按 run_id 离线查询</text>
+
+      <rect x="688" y="522" width="214" height="106" rx="12" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
+      <text x="706" y="552" font-size="14.5" font-weight="700" fill="#2f6f63">RequestConflictError</text>
+      <text x="706" y="578" font-size="12.5" fill="#241f19">拦截重复请求与并发写冲突</text>
+      <text x="706" y="602" font-size="12.5" fill="#4a4238">保护会话轮次顺序一致性</text>
+
+      <rect x="920" y="522" width="210" height="106" rx="12" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
+      <text x="938" y="552" font-size="15" font-weight="700" fill="#2f6f63">排空与中断</text>
+      <text x="938" y="578" font-size="12.5" fill="#241f19">取消信号触发优雅排空</text>
+      <text x="938" y="602" font-size="12.5" fill="#4a4238">记录中断终态并释放槽位</text>
+    </g>
+
+    <text x="48" y="678" font-size="12.5" fill="#6b6155">SupportWeaver 学习站 · 04 运行时状态、预算与访问边界全图</text>
+  </g>
+</svg>

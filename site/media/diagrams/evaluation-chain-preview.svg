@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="ec-p-title ec-p-desc">
+  <title id="ec-p-title">05 评测证据链：规则、评分与人工复核（预览）</title>
+  <desc id="ec-p-desc">展示从固定数据集与知识版本、共享 Agent 执行、确定性规则、RAGAS 指标、报告账本到人工复核的 6 步评测链路。</desc>
+  <defs>
+    <marker id="ec-p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="440" fill="#f5f0e6"/>
+  <rect x="20" y="20" width="680" height="400" rx="18" fill="none" stroke="#d8cfbe" stroke-dasharray="8 6"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="40" y="56" font-size="22" font-weight="700" fill="#241f19">05 评测证据链：规则、评分与人工复核</text>
+    <text x="40" y="79" font-size="12.5" fill="#6b6155">复用线上共享 Agent 执行，结合确定性规则、RAGAS 与人工复核形成完整证据链</text>
+
+    <!-- 上排 1-3 -->
+    <g>
+      <rect x="40" y="106" width="196" height="106" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="40" y="106" width="196" height="5" rx="2.5" fill="#3b5b7a"/>
+      <text x="56" y="132" font-size="11" font-weight="700" fill="#3b5b7a">STEP 01</text>
+      <text x="56" y="156" font-size="14.5" font-weight="700" fill="#241f19">固定数据集 + 知识版本</text>
+      <text x="56" y="180" font-size="11.5" fill="#4a4238">锁定输入样本与只读版本</text>
+      <text x="56" y="198" font-size="11" fill="#6b6155">确保基线可横向对比</text>
+
+      <line x1="236" y1="159" x2="258" y2="159" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
+
+      <rect x="262" y="106" width="196" height="106" rx="11" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
+      <rect x="262" y="106" width="196" height="5" rx="2.5" fill="#2f6f63"/>
+      <text x="278" y="132" font-size="11" font-weight="700" fill="#2f6f63">STEP 02</text>
+      <text x="278" y="156" font-size="14.5" font-weight="700" fill="#241f19">共享 Agent 执行</text>
+      <text x="278" y="180" font-size="11.5" fill="#241f19">严格不传参考答案</text>
+      <text x="278" y="198" font-size="11" fill="#4a4238">与线上路径完全一致</text>
+
+      <line x1="458" y1="159" x2="480" y2="159" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
+
+      <rect x="484" y="106" width="196" height="106" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="484" y="106" width="196" height="5" rx="2.5" fill="#b07a24"/>
+      <text x="500" y="132" font-size="11" font-weight="700" fill="#b07a24">STEP 03</text>
+      <text x="500" y="156" font-size="14.5" font-weight="700" fill="#241f19">确定性规则 (19/20)</text>
+      <text x="500" y="180" font-size="11.5" fill="#4a4238">校验结构、状态与澄清出口</text>
+      <text x="500" y="198" font-size="11" fill="#6b6155">硬性断言快速暴露回归</text>
+    </g>
+
+    <!-- 折返连线 -->
+    <path d="M 582 212 L 582 234 L 138 234 L 138 256" fill="none" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
+
+    <!-- 下排 4-6 -->
+    <g>
+      <rect x="40" y="262" width="196" height="114" rx="11" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
+      <text x="56" y="286" font-size="11" font-weight="700" fill="#b07a24">STEP 04</text>
+      <text x="56" y="310" font-size="14.5" font-weight="700" fill="#241f19">RAGAS 指标评分</text>
+      <text x="56" y="332" font-size="11" fill="#241f19">上下文精度 / 召回率 / 正确性</text>
+      <text x="56" y="352" font-size="10.5" fill="#4a4238">区分 unknown vs not_applicable</text>
+
+      <line x1="236" y1="319" x2="258" y2="319" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
+
+      <rect x="262" y="262" width="196" height="114" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
+      <text x="278" y="286" font-size="11" font-weight="700" fill="#3b5b7a">STEP 05</text>
+      <text x="278" y="310" font-size="14.5" font-weight="700" fill="#241f19">报告与账本</text>
+      <text x="278" y="332" font-size="11.5" fill="#241f19">253 次物理请求记录</text>
+      <text x="278" y="352" font-size="11" fill="#4a4238">passed=null 待人工裁决</text>
+
+      <line x1="458" y1="319" x2="480" y2="319" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
+
+      <rect x="484" y="262" width="196" height="114" rx="11" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.5"/>
+      <text x="500" y="286" font-size="11" font-weight="700" fill="#a3451f">STEP 06 · 人工兜底</text>
+      <text x="500" y="310" font-size="14.5" font-weight="700" fill="#a3451f">人工复核</text>
+      <text x="500" y="332" font-size="11.5" fill="#241f19">定位 t05-cla-04</text>
+      <text x="500" y="352" font-size="11" fill="#4a4238">人工复核定位条件遗漏</text>
+    </g>
+
+    <text x="40" y="406" font-size="11" fill="#6b6155">SupportWeaver 评测证据链 · 预览版（完整细节见全图）</text>
+  </g>
+</svg>

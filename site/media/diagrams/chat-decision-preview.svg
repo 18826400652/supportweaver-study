@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="cd-p-title cd-p-desc">
+  <title id="cd-p-title">02 问答决策：版本判断的三条出口（预览）</title>
+  <desc id="cd-p-desc">展示 ChatRequest 经过版本与产品条件解析后，分流至确定性澄清、共有路径与已确认版本检索三条出口。</desc>
+  <defs>
+    <marker id="cd-p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="440" fill="#f5f0e6"/>
+  <rect x="20" y="20" width="680" height="400" rx="18" fill="none" stroke="#d8cfbe" stroke-dasharray="8 6"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="40" y="56" font-size="22" font-weight="700" fill="#241f19">02 问答决策：版本判断的三条出口</text>
+    <text x="40" y="79" font-size="12.5" fill="#6b6155">先解析版本与产品条件，再决定澄清、走共有路径还是进入 ReAct 检索</text>
+
+    <!-- 顶部入口主线 -->
+    <g>
+      <rect x="40" y="102" width="136" height="58" rx="10" fill="#fffdf7" stroke="#d8cfbe"/>
+      <text x="108" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#241f19">ChatRequest</text>
+      <text x="108" y="146" text-anchor="middle" font-size="11" fill="#6b6155">register / start</text>
+
+      <line x1="176" y1="131" x2="196" y2="131" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#cd-p-arrow)"/>
+
+      <rect x="200" y="102" width="148" height="58" rx="10" fill="#fffdf7" stroke="#d8cfbe"/>
+      <text x="274" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#241f19">_resolve_version</text>
+      <text x="274" y="146" text-anchor="middle" font-size="11" fill="#6b6155">识别产品版本</text>
+
+      <line x1="348" y1="131" x2="368" y2="131" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#cd-p-arrow)"/>
+
+      <rect x="372" y="102" width="150" height="58" rx="10" fill="#fffdf7" stroke="#d8cfbe"/>
+      <text x="447" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#241f19">bind_knowledge_ver</text>
+      <text x="447" y="146" text-anchor="middle" font-size="11" fill="#6b6155">锁定知识快照</text>
+
+      <line x1="522" y1="131" x2="542" y2="131" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#cd-p-arrow)"/>
+
+      <rect x="546" y="102" width="134" height="58" rx="10" fill="#eef6f4" stroke="#2f6f63"/>
+      <text x="613" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f63">产品条件判断</text>
+      <text x="613" y="146" text-anchor="middle" font-size="11" fill="#4a4238">conditions 分流</text>
+    </g>
+
+    <!-- 分流连线 -->
+    <g stroke="#8a7f70" stroke-width="1.5" fill="none">
+      <path d="M 613 160 L 613 182 L 138 182 L 138 206" marker-end="url(#cd-p-arrow)"/>
+      <path d="M 360 182 L 360 206" marker-end="url(#cd-p-arrow)"/>
+      <path d="M 582 182 L 582 206" marker-end="url(#cd-p-arrow)"/>
+    </g>
+
+    <!-- 出口 1 -->
+    <g>
+      <rect x="40" y="212" width="196" height="174" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="40" y="212" width="196" height="6" rx="3" fill="#a3451f"/>
+      <text x="56" y="242" font-size="11" font-weight="700" fill="#a3451f">出口 1 · 拦截澄清</text>
+      <text x="56" y="268" font-size="15.5" font-weight="700" fill="#241f19">未确认 / 不可识别</text>
+      <rect x="56" y="286" width="164" height="78" rx="8" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.35"/>
+      <text x="138" y="312" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a3451f">确定性澄清</text>
+      <text x="138" y="334" text-anchor="middle" font-size="11" fill="#4a4238">kind=clarification</text>
+      <text x="138" y="352" text-anchor="middle" font-size="11" fill="#4a4238">usage=null</text>
+    </g>
+
+    <!-- 出口 2 -->
+    <g>
+      <rect x="262" y="212" width="196" height="174" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="262" y="212" width="196" height="6" rx="3" fill="#b07a24"/>
+      <text x="278" y="242" font-size="11" font-weight="700" fill="#b07a24">出口 2 · 共有范围</text>
+      <text x="278" y="268" font-size="15.5" font-weight="700" fill="#241f19">共有认证问题</text>
+      <rect x="278" y="286" width="164" height="78" rx="8" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.35"/>
+      <text x="360" y="314" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b07a24">走共有路径</text>
+      <text x="360" y="336" text-anchor="middle" font-size="11" fill="#4a4238">不强绑定特定版本</text>
+      <text x="360" y="354" text-anchor="middle" font-size="11" fill="#4a4238">直接检索共有文档</text>
+    </g>
+
+    <!-- 出口 3 -->
+    <g>
+      <rect x="484" y="212" width="196" height="174" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="484" y="212" width="196" height="6" rx="3" fill="#2f6f63"/>
+      <text x="500" y="242" font-size="11" font-weight="700" fill="#2f6f63">出口 3 · 正常执行</text>
+      <text x="500" y="268" font-size="15.5" font-weight="700" fill="#241f19">已确认版本 (v1/v2)</text>
+      <rect x="500" y="286" width="164" height="78" rx="8" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.35"/>
+      <text x="582" y="312" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6f63">ReAct 工具检索</text>
+      <text x="582" y="334" text-anchor="middle" font-size="11" fill="#4a4238">AnswerResult 校验</text>
+      <text x="582" y="352" text-anchor="middle" font-size="11" fill="#4a4238">commit_turn → SUCCEEDED</text>
+    </g>
+
+    <text x="40" y="408" font-size="11" fill="#6b6155">SupportWeaver 问答决策 · 预览版（完整链路见全图）</text>
+  </g>
+</svg>

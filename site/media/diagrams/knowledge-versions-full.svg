@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="kv-f-title kv-f-desc">
+  <title id="kv-f-title">03 知识版本与证据溯源链</title>
+  <desc id="kv-f-desc">完整展示冻结来源快照、切分与向量缓存、知识版本生成、活动指针切换（失败不回退磁盘文件），以及在线 retrieve 到 citation.evidence_id 和 frozen raw_ref 的回溯链路。</desc>
+  <defs>
+    <marker id="kv-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f5f0e6"/>
+  <rect x="24" y="24" width="1152" height="672" rx="22" fill="none" stroke="#d8cfbe" stroke-dasharray="10 7"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="48" y="72" font-size="30" font-weight="700" fill="#241f19">03 知识版本与证据溯源链</text>
+    <text x="48" y="102" font-size="15" fill="#6b6155">以只读快照与版本 ID 隔离构建和读取，确保任何在线引用都能稳定回溯到冻结原文</text>
+
+    <!-- 上区容器：离线构建线 -->
+    <rect x="48" y="132" width="1104" height="224" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+    <rect x="48" y="132" width="1104" height="7" rx="3.5" fill="#a3451f"/>
+    <text x="72" y="168" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#a3451f">STAGE 01 · 离线构建与不可变版本发布</text>
+
+    <g>
+      <rect x="72" y="190" width="236" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="90" y="220" font-size="16" font-weight="700" fill="#241f19">1. 冻结来源快照</text>
+      <text x="90" y="248" font-size="13" fill="#4a4238">• source_snapshot_id</text>
+      <text x="90" y="272" font-size="13" fill="#4a4238">• 全量文件 SHA-256 摘要</text>
+      <text x="90" y="296" font-size="13" fill="#6b6155">• 输入集冻结，禁止原地篡改</text>
+
+      <line x1="308" y1="259" x2="338" y2="259" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+      <rect x="342" y="190" width="236" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="360" y="220" font-size="16" font-weight="700" fill="#241f19">2. 切分与向量缓存</text>
+      <text x="360" y="248" font-size="13" fill="#4a4238">• 文档切分并生成 raw_ref</text>
+      <text x="360" y="272" font-size="13" fill="#4a4238">• 按内容哈希命中向量缓存</text>
+      <text x="360" y="296" font-size="13" fill="#6b6155">• 避免重复编码相同片段</text>
+
+      <line x1="578" y1="259" x2="608" y2="259" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+      <rect x="612" y="190" width="236" height="138" rx="12" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.5"/>
+      <text x="630" y="220" font-size="16" font-weight="700" fill="#a3451f">3. 知识版本注册</text>
+      <text x="630" y="248" font-size="13" fill="#241f19">• knowledge_version_id</text>
+      <text x="630" y="272" font-size="13" fill="#4a4238">• 独立只读索引与元数据</text>
+      <text x="630" y="296" font-size="13" fill="#6b6155">• 支持历史版本并发回放</text>
+
+      <line x1="848" y1="259" x2="878" y2="259" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+      <rect x="882" y="190" width="246" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="900" y="220" font-size="16" font-weight="700" fill="#241f19">4. 活动指针切换</text>
+      <text x="900" y="248" font-size="13" fill="#4a4238">• 仅切换当前活动版本指针</text>
+      <text x="900" y="272" font-size="13" fill="#a3451f" font-weight="600">• 失败不回退或破坏磁盘文件</text>
+      <text x="900" y="296" font-size="13" fill="#6b6155">• 保障既有冻结版本可继续读</text>
+    </g>
+
+    <!-- 跨区连接 -->
+    <path d="M 1005 356 L 1005 388 L 236 388 L 236 420" fill="none" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+    <!-- 下区容器：在线检索与溯源 -->
+    <rect x="48" y="426" width="1104" height="222" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+    <rect x="48" y="426" width="1104" height="7" rx="3.5" fill="#2f6f63"/>
+    <text x="72" y="462" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#2f6f63">STAGE 02 · 在线检索边界与证据溯源</text>
+
+    <g>
+      <rect x="72" y="484" width="328" height="138" rx="12" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.5"/>
+      <text x="94" y="514" font-size="16" font-weight="700" fill="#2f6f63">5. retrieve 边界过滤检索</text>
+      <text x="94" y="542" font-size="13" fill="#241f19">• 绑定指定 knowledge_version_id</text>
+      <text x="94" y="566" font-size="13" fill="#4a4238">• 强制叠加 scope + grants 权限过滤</text>
+      <text x="94" y="590" font-size="13" fill="#4a4238">• 结合产品版本条件筛选候选片段</text>
+
+      <line x1="400" y1="553" x2="432" y2="553" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+      <rect x="436" y="484" width="328" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="458" y="514" font-size="16" font-weight="700" fill="#241f19">6. citation.evidence_id</text>
+      <text x="458" y="542" font-size="13" fill="#4a4238">• AnswerResult 必须附带结构化引用</text>
+      <text x="458" y="566" font-size="13" fill="#4a4238">• 校验 evidence_id 属于本轮检索集合</text>
+      <text x="458" y="590" font-size="13" fill="#6b6155">• 防止模型凭空编造未检索到的来源</text>
+
+      <line x1="764" y1="553" x2="796" y2="553" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
+
+      <rect x="800" y="484" width="328" height="138" rx="12" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.5"/>
+      <text x="822" y="514" font-size="16" font-weight="700" fill="#b07a24">7. frozen raw_ref</text>
+      <text x="822" y="542" font-size="13" fill="#241f19">• 精确映射回冻结快照中的原文位置</text>
+      <text x="822" y="566" font-size="13" fill="#4a4238">• 支撑人工复核与离线审计比对</text>
+      <text x="822" y="590" font-size="13" fill="#6b6155">• 与 source_snapshot_id 保持哈希一致</text>
+    </g>
+
+    <text x="48" y="678" font-size="12.5" fill="#6b6155">SupportWeaver 学习站 · 03 知识版本与证据溯源链全图</text>
+  </g>
+</svg>

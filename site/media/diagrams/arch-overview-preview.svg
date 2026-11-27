@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="ao-p-title ao-p-desc">
+  <title id="ao-p-title">01 整体架构：三条主线与共享底座（预览）</title>
+  <desc id="ao-p-desc">展示建库线、问答线、评测线三条主线与下方共享底座的整体结构。</desc>
+  <defs>
+    <marker id="ao-p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="440" fill="#f5f0e6"/>
+  <rect x="20" y="20" width="680" height="400" rx="18" fill="none" stroke="#d8cfbe" stroke-dasharray="8 6"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="40" y="56" font-size="22" font-weight="700" fill="#241f19">01 整体架构：三条主线与共享底座</text>
+    <text x="40" y="79" font-size="12.5" fill="#6b6155">建库、问答、评测三条主线共用同一套运行时底座与持久化契约</text>
+
+    <!-- 建库线 -->
+    <g>
+      <rect x="40" y="102" width="196" height="186" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="40" y="102" width="196" height="6" rx="3" fill="#a3451f"/>
+      <text x="56" y="132" font-size="11" font-weight="700" letter-spacing="1.5" fill="#a3451f">LINE 01 · 建库线</text>
+      <text x="56" y="158" font-size="17" font-weight="700" fill="#241f19">知识版本构建</text>
+      <rect x="56" y="176" width="164" height="36" rx="7" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="138" y="199" text-anchor="middle" font-size="12" fill="#241f19">来源快照 (SHA-256)</text>
+      <line x1="138" y1="212" x2="138" y2="232" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ao-p-arrow)"/>
+      <rect x="56" y="236" width="164" height="36" rx="7" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.4"/>
+      <text x="138" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#a3451f">知识版本与向量索引</text>
+    </g>
+
+    <!-- 问答线 -->
+    <g>
+      <rect x="262" y="102" width="196" height="186" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="262" y="102" width="196" height="6" rx="3" fill="#2f6f63"/>
+      <text x="278" y="132" font-size="11" font-weight="700" letter-spacing="1.5" fill="#2f6f63">LINE 02 · 问答线</text>
+      <text x="278" y="158" font-size="17" font-weight="700" fill="#241f19">在线问答执行</text>
+      <rect x="278" y="176" width="164" height="36" rx="7" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="360" y="199" text-anchor="middle" font-size="12" fill="#241f19">ChatRequest → 运行时</text>
+      <line x1="360" y1="212" x2="360" y2="232" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ao-p-arrow)"/>
+      <rect x="278" y="236" width="164" height="36" rx="7" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.4"/>
+      <text x="360" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#2f6f63">Agent → AnswerResult</text>
+    </g>
+
+    <!-- 评测线 -->
+    <g>
+      <rect x="484" y="102" width="196" height="186" rx="12" fill="#fffdf7" stroke="#d8cfbe"/>
+      <rect x="484" y="102" width="196" height="6" rx="3" fill="#b07a24"/>
+      <text x="500" y="132" font-size="11" font-weight="700" letter-spacing="1.5" fill="#b07a24">LINE 03 · 评测线</text>
+      <text x="500" y="158" font-size="17" font-weight="700" fill="#241f19">离线基准评测</text>
+      <rect x="500" y="176" width="164" height="36" rx="7" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="582" y="199" text-anchor="middle" font-size="12" fill="#241f19">固定基准 + 知识版本</text>
+      <line x1="582" y1="212" x2="582" y2="232" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ao-p-arrow)"/>
+      <rect x="500" y="236" width="164" height="36" rx="7" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.4"/>
+      <text x="582" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="#b07a24">规则 + RAGAS + 报告</text>
+    </g>
+
+    <!-- 连接到共享底座 -->
+    <g stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ao-p-arrow)">
+      <line x1="138" y1="288" x2="138" y2="316"/>
+      <line x1="360" y1="288" x2="360" y2="316"/>
+      <line x1="582" y1="288" x2="582" y2="316"/>
+    </g>
+
+    <!-- 共享底座 -->
+    <rect x="40" y="322" width="640" height="72" rx="12" fill="#fffdf7" stroke="#8a7f70"/>
+    <text x="58" y="346" font-size="12" font-weight="700" fill="#3b5b7a">共享底座 · SHARED FOUNDATION</text>
+    <rect x="58" y="356" width="188" height="28" rx="6" fill="#f5f0e6" stroke="#d8cfbe"/>
+    <text x="152" y="374" text-anchor="middle" font-size="12" fill="#241f19">网关与预算</text>
+    <rect x="266" y="356" width="188" height="28" rx="6" fill="#f5f0e6" stroke="#d8cfbe"/>
+    <text x="360" y="374" text-anchor="middle" font-size="12" fill="#241f19">文档授予 (scope / grants)</text>
+    <rect x="474" y="356" width="188" height="28" rx="6" fill="#f5f0e6" stroke="#d8cfbe"/>
+    <text x="568" y="374" text-anchor="middle" font-size="12" fill="#241f19">SQLite 与制品</text>
+
+    <text x="40" y="411" font-size="11" fill="#6b6155">SupportWeaver 架构总览 · 预览版（完整细节见全图）</text>
+  </g>
+</svg>

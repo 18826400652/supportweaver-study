@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="ao-f-title ao-f-desc">
+  <title id="ao-f-title">01 整体架构：三条主线与共享底座</title>
+  <desc id="ao-f-desc">完整展示 SupportWeaver 的建库线、问答线、评测线三条主线及其内部环节，以及下方统一支撑的网关与预算、文档授予、SQLite 与制品共享底座。</desc>
+  <defs>
+    <marker id="ao-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f5f0e6"/>
+  <rect x="24" y="24" width="1152" height="672" rx="22" fill="none" stroke="#d8cfbe" stroke-dasharray="10 7"/>
+
+  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
+    <text x="48" y="72" font-size="30" font-weight="700" fill="#241f19">01 整体架构：三条主线与共享底座</text>
+    <text x="48" y="102" font-size="15" fill="#6b6155">建库、问答、评测三条主线各自职责清晰，通过不可变知识版本与共享运行时底座串联成闭环</text>
+
+    <!-- LINE 01: 建库线 -->
+    <g>
+      <rect x="48" y="130" width="352" height="340" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="48" y="130" width="352" height="8" rx="4" fill="#a3451f"/>
+      <text x="72" y="168" font-size="13" font-weight="700" letter-spacing="2" fill="#a3451f">LINE 01 · 建库线</text>
+      <text x="72" y="198" font-size="22" font-weight="700" fill="#241f19">来源快照到知识版本</text>
+
+      <rect x="72" y="220" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="90" y="245" font-size="15" font-weight="700" fill="#241f19">1. 冻结来源快照</text>
+      <text x="90" y="266" font-size="12.5" fill="#4a4238">source_snapshot_id + SHA-256 校验锁定</text>
+
+      <line x1="224" y1="278" x2="224" y2="302" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="72" y="306" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="90" y="331" font-size="15" font-weight="700" fill="#241f19">2. 切分与向量缓存</text>
+      <text x="90" y="352" font-size="12.5" fill="#4a4238">按块切分并复用嵌入缓存，降低重复构建成本</text>
+
+      <line x1="224" y1="364" x2="224" y2="388" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="72" y="392" width="304" height="58" rx="10" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.45"/>
+      <text x="90" y="417" font-size="15" font-weight="700" fill="#a3451f">3. 知识版本与索引</text>
+      <text x="90" y="438" font-size="12.5" fill="#4a4238">注册不可变版本，原子切换活动指针</text>
+    </g>
+
+    <!-- LINE 02: 问答线 -->
+    <g>
+      <rect x="424" y="130" width="352" height="340" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="424" y="130" width="352" height="8" rx="4" fill="#2f6f63"/>
+      <text x="448" y="168" font-size="13" font-weight="700" letter-spacing="2" fill="#2f6f63">LINE 02 · 问答线</text>
+      <text x="448" y="198" font-size="22" font-weight="700" fill="#241f19">请求调度与结构化输出</text>
+
+      <rect x="448" y="220" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="466" y="245" font-size="15" font-weight="700" fill="#241f19">1. ChatRequest 接入</text>
+      <text x="466" y="266" font-size="12.5" fill="#4a4238">校验访问前缀、绑定知识版本与产品条件</text>
+
+      <line x1="600" y1="278" x2="600" y2="302" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="448" y="306" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="466" y="331" font-size="15" font-weight="700" fill="#241f19">2. 应用运行与 Agent</text>
+      <text x="466" y="352" font-size="12.5" fill="#4a4238">确定性澄清分流或 ReAct 工具检索循环</text>
+
+      <line x1="600" y1="364" x2="600" y2="388" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="448" y="392" width="304" height="58" rx="10" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
+      <text x="466" y="417" font-size="15" font-weight="700" fill="#2f6f63">3. AnswerResult 校验与提交</text>
+      <text x="466" y="438" font-size="12.5" fill="#4a4238">引用证据校验、commit_turn 落盘、记为 SUCCEEDED</text>
+    </g>
+
+    <!-- LINE 03: 评测线 -->
+    <g>
+      <rect x="800" y="130" width="352" height="340" rx="16" fill="#fffdf7" stroke="#d8cfbe" stroke-width="1.5"/>
+      <rect x="800" y="130" width="352" height="8" rx="4" fill="#b07a24"/>
+      <text x="824" y="168" font-size="13" font-weight="700" letter-spacing="2" fill="#b07a24">LINE 03 · 评测线</text>
+      <text x="824" y="198" font-size="22" font-weight="700" fill="#241f19">基准回放与质量裁决</text>
+
+      <rect x="824" y="220" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="842" y="245" font-size="15" font-weight="700" fill="#241f19">1. 固定基准 + 知识版本</text>
+      <text x="842" y="266" font-size="12.5" fill="#4a4238">复用共享 Agent 执行，执行期不传参考答案</text>
+
+      <line x1="976" y1="278" x2="976" y2="302" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="824" y="306" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="842" y="331" font-size="15" font-weight="700" fill="#241f19">2. 规则 + RAGAS 评分</text>
+      <text x="842" y="352" font-size="12.5" fill="#4a4238">确定性断言 (19/20) 与上下文精度/召回/正确性</text>
+
+      <line x1="976" y1="364" x2="976" y2="388" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
+
+      <rect x="824" y="392" width="304" height="58" rx="10" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
+      <text x="842" y="417" font-size="15" font-weight="700" fill="#b07a24">3. 报告账本与人工复核</text>
+      <text x="842" y="438" font-size="12.5" fill="#4a4238">记录物理请求账本，并抽检边界样本</text>
+    </g>
+
+    <!-- 双向支撑箭头 -->
+    <g stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)">
+      <line x1="224" y1="470" x2="224" y2="508"/>
+      <line x1="600" y1="470" x2="600" y2="508"/>
+      <line x1="976" y1="470" x2="976" y2="508"/>
+    </g>
+
+    <!-- 共享底座 -->
+    <g>
+      <rect x="48" y="514" width="1104" height="138" rx="16" fill="#fffdf7" stroke="#3b5b7a" stroke-width="1.5"/>
+      <rect x="48" y="514" width="1104" height="7" rx="3.5" fill="#3b5b7a"/>
+      <text x="72" y="548" font-size="14" font-weight="700" letter-spacing="1.5" fill="#3b5b7a">SHARED FOUNDATION · 共享底座</text>
+
+      <rect x="72" y="564" width="336" height="70" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="90" y="590" font-size="15" font-weight="700" fill="#241f19">网关与预算</text>
+      <text x="90" y="613" font-size="12.5" fill="#4a4238">并发槽位、单请求超时、期限与调用账本</text>
+
+      <rect x="432" y="564" width="336" height="70" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="450" y="590" font-size="15" font-weight="700" fill="#241f19">文档授予与访问边界</text>
+      <text x="450" y="613" font-size="12.5" fill="#4a4238">会话前缀校验 + scope / grants / 产品条件过滤</text>
+
+      <rect x="792" y="564" width="336" height="70" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
+      <text x="810" y="590" font-size="15" font-weight="700" fill="#241f19">SQLite 与制品</text>
+      <text x="810" y="613" font-size="12.5" fill="#4a4238">RunStore 状态机、快照清单与评测报告产物</text>
+    </g>
+
+    <text x="48" y="678" font-size="12.5" fill="#6b6155">SupportWeaver 学习站 · 01 整体架构全图</text>
+  </g>
+</svg>
