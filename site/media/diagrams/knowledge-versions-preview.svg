@@ -60,7 +60,7 @@
 
       <rect x="262" y="262" width="196" height="104" rx="10" fill="#fffdf7" stroke="#d8cfbe"/>
       <text x="360" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#241f19">citation.evidence_id</text>
-      <text x="360" y="318" text-anchor="middle" font-size="11.5" fill="#4a4238">回答引用挂载证据编号</text>
+      <text x="360" y="318" text-anchor="middle" font-size="11.5" fill="#4a4238">答复引用时标明证据编号</text>
       <text x="360" y="340" text-anchor="middle" font-size="11" fill="#6b6155">结构化校验可追踪</text>
 
       <line x1="458" y1="314" x2="480" y2="314" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#kv-p-arrow)"/>

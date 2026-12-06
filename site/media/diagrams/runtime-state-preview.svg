@@ -50,7 +50,7 @@
       <rect x="40" y="306" width="640" height="80" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
       <rect x="40" y="306" width="8" height="80" rx="4" fill="#2f6f63"/>
       <text x="64" y="334" font-size="12" font-weight="700" fill="#2f6f63">LAYER 03 · 持久化与取消</text>
-      <text x="64" y="360" font-size="15" font-weight="700" fill="#241f19">状态落盘、冲突与排空</text>
+      <text x="64" y="360" font-size="15" font-weight="700" fill="#241f19">状态落盘、冲突、重读与排空</text>
       <rect x="330" y="322" width="166" height="48" rx="7" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.4"/>
       <text x="413" y="342" text-anchor="middle" font-size="11.5" font-weight="600" fill="#241f19">RunStore 状态持久化</text>
       <text x="413" y="359" text-anchor="middle" font-size="11" fill="#4a4238">RequestConflictError</text>

@@ -47,13 +47,13 @@
 
       <rect x="448" y="220" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="466" y="245" font-size="15" font-weight="700" fill="#241f19">1. ChatRequest 接入</text>
-      <text x="466" y="266" font-size="12.5" fill="#4a4238">校验访问前缀、绑定知识版本与产品条件</text>
+      <text x="466" y="266" font-size="12.5" fill="#4a4238">校验请求；提供可信身份与授予</text>
 
       <line x1="600" y1="278" x2="600" y2="302" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
 
       <rect x="448" y="306" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="466" y="331" font-size="15" font-weight="700" fill="#241f19">2. 应用运行与 Agent</text>
-      <text x="466" y="352" font-size="12.5" fill="#4a4238">确定性澄清分流或 ReAct 工具检索循环</text>
+      <text x="466" y="352" font-size="12.5" fill="#4a4238">登记、启动后绑定知识版本并判断产品条件</text>
 
       <line x1="600" y1="364" x2="600" y2="388" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
 
@@ -77,7 +77,7 @@
 
       <rect x="824" y="306" width="304" height="58" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="842" y="331" font-size="15" font-weight="700" fill="#241f19">2. 规则 + RAGAS 评分</text>
-      <text x="842" y="352" font-size="12.5" fill="#4a4238">确定性断言 (19/20) 与上下文精度/召回/正确性</text>
+      <text x="842" y="352" font-size="12.5" fill="#4a4238">规则与适用指标（P42 规则通过 19/20）</text>
 
       <line x1="976" y1="364" x2="976" y2="388" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ao-f-arrow)"/>
 

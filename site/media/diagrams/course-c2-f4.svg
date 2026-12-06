@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">F4 两种取证路径</title>
+  <desc id="desc">经过版本与范围审核，再分别读取索引或固定块。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">F4 两种取证路径</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">框架 62ea0c4</text>
+    <g stroke="#355565" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M600 218V256H301V290"/>
+      <path d="M600 256H899V290"/>
+      <path d="M301 444V484H600V517"/>
+      <path d="M899 444V484H600"/>
+    </g>
+    <rect x="320" y="112" width="560" height="105" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="159" text-anchor="middle" font-size="30" font-weight="bold">版本与准入</text>
+    <text x="600" y="196" text-anchor="middle" font-size="25">同版可用性 · 资料范围与授权</text>
+    <rect x="54" y="301" width="495" height="142" rx="16" fill="#eaf6f1" stroke="#89aabe" stroke-width="2"/>
+    <text x="301" y="367" text-anchor="middle" font-size="30" font-weight="bold">语义检索</text>
+    <text x="301" y="404" text-anchor="middle" font-size="25">查询向量 · 允许范围内排序</text>
+    <rect x="651" y="301" width="495" height="142" rx="16" fill="#fff5dd" stroke="#89aabe" stroke-width="2"/>
+    <text x="898" y="367" text-anchor="middle" font-size="30" font-weight="bold">固定源块读取</text>
+    <text x="898" y="404" text-anchor="middle" font-size="25">明确文档与块 · 核验制品</text>
+    <rect x="320" y="528" width="560" height="105" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="575" text-anchor="middle" font-size="30" font-weight="bold">返回 Evidence</text>
+    <text x="600" y="612" text-anchor="middle" font-size="25">登记当轮可用证据</text>
+  </g>
+</svg>

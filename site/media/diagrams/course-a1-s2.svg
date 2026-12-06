@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">S2 逻辑分层与职责</title>
+  <desc id="desc">原首版的接入、应用编排、核心能力和共享底座。契约、配置及授权检查跨越多个职责层。</desc>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="56" y="64" font-size="38" font-weight="bold">S2 逻辑分层与职责</text>
+    <text x="1144" y="62" text-anchor="end" font-size="23">原首版 · 9ebda1f</text>
+    <g stroke-width="2">
+      <rect x="48" y="100" width="825" height="125" rx="15" fill="#e7f1f9" stroke="#89aabe"/>
+      <rect x="48" y="242" width="825" height="125" rx="15" fill="#eaf6f1" stroke="#80a99b"/>
+      <rect x="48" y="384" width="825" height="125" rx="15" fill="#e7f1f9" stroke="#89aabe"/>
+      <rect x="48" y="526" width="825" height="125" rx="15" fill="#f1eef8" stroke="#a39abb"/>
+      <rect x="900" y="100" width="252" height="551" rx="15" fill="#fff5dd" stroke="#b49b66"/>
+    </g>
+    <g font-size="30" font-weight="bold">
+      <text x="78" y="151">接入层</text><text x="78" y="293">应用编排层</text>
+      <text x="78" y="435">核心能力层</text><text x="78" y="577">共享基础设施</text>
+      <text x="930" y="151">跨层约束</text>
+    </g>
+    <g font-size="25">
+      <text x="78" y="190">CLI / HTTP API / Bootstrap</text>
+      <text x="78" y="332">ApplicationResources / JobExecutor</text>
+      <text x="78" y="474">知识 / Agent 问答 / 评测</text>
+      <text x="78" y="616">仓储 / 制品 / 模型网关与预算</text>
+      <text x="930" y="228">类型与身份</text><text x="930" y="303">配置与指纹</text>
+      <text x="930" y="378">scope 与 grants</text><text x="930" y="453">当前授权复核</text>
+      <text x="48" y="691">按用例组合核心能力，应用与核心模块共享底座。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">07A–07C 应用装配、审核与读回</title>
+  <desc id="desc">区分应用职责和共享框架契约。</desc>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">07A–07C 应用装配、审核与读回</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">应用 11bd448 · 框架 62ea0c4</text>
+    <rect x="92" y="115" width="1016" height="147" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="168" font-size="32" font-weight="bold">07A · 应用装配</text>
+    <text x="128" y="214" font-size="25">可信主体与授予 · 类型化请求 · 同进程进入框架</text>
+    <rect x="92" y="295" width="1016" height="147" rx="16" fill="#eaf6f1" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="348" font-size="32" font-weight="bold">07B · 资料审核</text>
+    <text x="128" y="394" font-size="25">审核目录 · 冻结来源与知识版本 · 受限取证</text>
+    <rect x="92" y="475" width="1016" height="147" rx="16" fill="#fff5dd" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="528" font-size="32" font-weight="bold">07C · 回合与读回</text>
+    <text x="128" y="574" font-size="25">领域状态与投影 · 完整提交 · HTTP 公开字段</text>
+  </g>
+</svg>

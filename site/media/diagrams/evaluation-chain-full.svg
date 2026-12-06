@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="ec-f-title ec-f-desc">
   <title id="ec-f-title">05 评测证据链：规则、评分与人工复核</title>
-  <desc id="ec-f-desc">完整展示从固定数据集与知识版本、共享 Agent 执行（不传参考答案）、确定性规则 19/20、RAGAS 指标、报告与账本（253 次物理请求，passed=null）到人工复核定位条件遗漏的全流程。</desc>
+  <desc id="ec-f-desc">完整展示从固定数据集与知识版本、共享 Agent 执行（不传参考答案）、确定性规则、RAGAS 指标、报告与账本到人工复核的流程。P42 规则 19/20、物理请求 253 次，顶层 passed=null。答复制品及冻结原文可用于核对已提交引用，完整模型输入需查当次请求记录。</desc>
   <defs>
     <marker id="ec-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -31,8 +31,8 @@
       <text x="454" y="172" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#2f6f63">STEP 02 · 同源执行</text>
       <text x="454" y="202" font-size="20" font-weight="700" fill="#241f19">共享 Agent 执行</text>
       <text x="454" y="236" font-size="13.5" fill="#241f19" font-weight="600">• 执行期严格不传参考答案</text>
-      <text x="454" y="262" font-size="13.5" fill="#4a4238">• 复用线上运行时、预算与访问边界</text>
-      <text x="454" y="288" font-size="13.5" fill="#6b6155">• 消除“评测特化分支”带来的虚假高分</text>
+      <text x="454" y="262" font-size="13.5" fill="#4a4238">• 沿用普通问答的运行、预算与访问约束</text>
+      <text x="454" y="288" font-size="13.5" fill="#6b6155">• 参考答案留给规则与评分</text>
 
       <line x1="770" y1="239" x2="806" y2="239" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ec-f-arrow)"/>
 
@@ -42,7 +42,7 @@
       <text x="836" y="202" font-size="20" font-weight="700" fill="#241f19">确定性规则 (19 / 20)</text>
       <text x="836" y="236" font-size="13.5" fill="#4a4238">• 检查 kind、usage 与结构化引用</text>
       <text x="836" y="262" font-size="13.5" fill="#4a4238">• 校验澄清/共有/版本三条出口行为</text>
-      <text x="836" y="288" font-size="13.5" fill="#b07a24" font-weight="600">• 基线 19/20 通过，1 例待复核定位</text>
+      <text x="836" y="288" font-size="13.5" fill="#b07a24" font-weight="600">• P42 有 19/20 例规则通过</text>
     </g>
 
     <!-- 折返连接 -->
@@ -65,21 +65,21 @@
       <rect x="430" y="428" width="340" height="8" rx="4" fill="#3b5b7a"/>
       <text x="454" y="464" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#3b5b7a">STEP 05 · 产物汇总</text>
       <text x="454" y="494" font-size="20" font-weight="700" fill="#241f19">报告与账本</text>
-      <text x="454" y="528" font-size="13.5" fill="#241f19" font-weight="600">• 账本记录：253 次物理请求</text>
+      <text x="454" y="528" font-size="13.5" fill="#241f19" font-weight="600">• P42 账本：253 次物理请求</text>
       <text x="454" y="554" font-size="13.5" fill="#4a4238">• 汇总字段保留 passed=null</text>
-      <text x="454" y="580" font-size="13.5" fill="#4a4238">• 完整保存原始上下文与引用轨迹</text>
-      <text x="454" y="608" font-size="12.5" fill="#6b6155">• 不以单一总分掩盖未决边界</text>
+      <text x="454" y="580" font-size="13.5" fill="#4a4238">• 保存答复、已提交证据和调用账本</text>
+      <text x="454" y="608" font-size="12.5" fill="#6b6155">• 完整模型输入需查当次请求记录</text>
 
       <line x1="770" y1="535" x2="806" y2="535" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#ec-f-arrow)"/>
 
       <rect x="812" y="428" width="340" height="214" rx="16" fill="#fdf5ef" stroke="#a3451f" stroke-width="1.5"/>
       <rect x="812" y="428" width="340" height="8" rx="4" fill="#a3451f"/>
       <text x="836" y="464" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#a3451f">STEP 06 · 人工复核</text>
-      <text x="836" y="494" font-size="20" font-weight="700" fill="#a3451f">抽检与根因定位</text>
+      <text x="836" y="494" font-size="20" font-weight="700" fill="#a3451f">抽检与语义复核</text>
       <text x="836" y="528" font-size="13.5" fill="#241f19" font-weight="600">• 典型案例：t05-cla-04</text>
       <text x="836" y="554" font-size="13.5" fill="#4a4238">• 人工复核定位条件遗漏</text>
       <text x="836" y="580" font-size="13.5" fill="#4a4238">• 仅靠自动评分难以察觉参数校验缺口</text>
-      <text x="836" y="608" font-size="12.5" fill="#6b6155">• 结论反哺规则集与课程题目修订</text>
+      <text x="836" y="608" font-size="12.5" fill="#6b6155">• 缺过程记录的步骤标为待查</text>
     </g>
 
     <text x="48" y="678" font-size="12.5" fill="#6b6155">SupportWeaver 学习站 · 05 评测证据链全图</text>

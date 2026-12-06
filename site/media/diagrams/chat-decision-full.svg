@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="cd-f-title cd-f-desc">
   <title id="cd-f-title">02 问答决策：版本判断的三条出口</title>
-  <desc id="cd-f-desc">详细展示 ChatRequest 经过 register_chat_run、start_chat_run、_resolve_version、bind_knowledge_version、resolve_product_conditions 后分流到确定性澄清、共有路径与已确认版本检索的完整流程。</desc>
+  <desc id="cd-f-desc">详细展示 ChatRequest 经过 register_chat_run、start_chat_run、_resolve_version、bind_knowledge_version、resolve_product_conditions 后分流到确定性版本澄清、共有认证与已确认版本检索。未给版本且符合共有认证条件时，只在经授权的共有候选片段内检索。</desc>
   <defs>
     <marker id="cd-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -12,7 +12,7 @@
 
   <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
     <text x="48" y="72" font-size="30" font-weight="700" fill="#241f19">02 问答决策：版本判断的三条出口</text>
-    <text x="48" y="102" font-size="15" fill="#6b6155">所有问答请求在进入工具检索之前，先完成运行注册、版本绑定与产品条件解析</text>
+    <text x="48" y="102" font-size="15" fill="#6b6155">新运行先登记并启动，再绑定知识版本和判断产品条件；已成功的同一请求可经核验读回</text>
 
     <!-- 入口主干 5 步 -->
     <g>
@@ -63,7 +63,7 @@
 
       <rect x="72" y="374" width="304" height="66" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="90" y="401" font-size="14.5" font-weight="700" fill="#241f19">条件判定：缺少有效版本</text>
-      <text x="90" y="424" font-size="12.5" fill="#4a4238">未指定产品版本，或版本不在支持清单内</text>
+      <text x="90" y="424" font-size="12.5" fill="#4a4238">无法确定版本，且不符合共有认证条件</text>
 
       <line x1="224" y1="440" x2="224" y2="474" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#cd-f-arrow)"/>
 
@@ -82,15 +82,15 @@
       <text x="448" y="348" font-size="21" font-weight="700" fill="#241f19">共有认证问题</text>
 
       <rect x="448" y="374" width="304" height="66" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
-      <text x="466" y="401" font-size="14.5" font-weight="700" fill="#241f19">条件判定：命中共有主题</text>
-      <text x="466" y="424" font-size="12.5" fill="#4a4238">跨版本通用的认证与基础概念，无需强版本</text>
+      <text x="466" y="401" font-size="14.5" font-weight="700" fill="#241f19">未给出产品版本</text>
+      <text x="466" y="424" font-size="12.5" fill="#4a4238">符合共有认证条件</text>
 
       <line x1="600" y1="440" x2="600" y2="474" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#cd-f-arrow)"/>
 
       <rect x="448" y="480" width="304" height="136" rx="10" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.5"/>
       <text x="466" y="510" font-size="16" font-weight="700" fill="#b07a24">走共有路径检索</text>
-      <text x="466" y="538" font-size="13" fill="#241f19">• 仅检索共有范围文档</text>
-      <text x="466" y="562" font-size="13" fill="#241f19">• 避免误伤通用问题并减少不必要澄清</text>
+      <text x="466" y="538" font-size="13" fill="#241f19">• 只在经授权的共有候选片段内检索</text>
+      <text x="466" y="562" font-size="13" fill="#241f19">• 候选片段须覆盖所有已知产品版本</text>
       <text x="466" y="586" font-size="13" fill="#241f19">• 同样受 scope 与 grants 边界约束</text>
     </g>
 

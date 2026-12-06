@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="ec-p-title ec-p-desc">
   <title id="ec-p-title">05 评测证据链：规则、评分与人工复核（预览）</title>
-  <desc id="ec-p-desc">展示从固定数据集与知识版本、共享 Agent 执行、确定性规则、RAGAS 指标、报告账本到人工复核的 6 步评测链路。</desc>
+  <desc id="ec-p-desc">展示从固定数据集与知识版本、复用普通问答的 Agent、应用规则、评分、记录账本到人工复核的 6 步。缺少的过程记录需另查。</desc>
   <defs>
     <marker id="ec-p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -12,7 +12,7 @@
 
   <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
     <text x="40" y="56" font-size="22" font-weight="700" fill="#241f19">05 评测证据链：规则、评分与人工复核</text>
-    <text x="40" y="79" font-size="12.5" fill="#6b6155">复用线上共享 Agent 执行，结合确定性规则、RAGAS 与人工复核形成完整证据链</text>
+    <text x="40" y="79" font-size="12.5" fill="#6b6155">复用普通问答的 Agent，结合规则、评分与人工复核。缺少的过程记录需另查。</text>
 
     <!-- 上排 1-3 -->
     <g>
@@ -30,16 +30,16 @@
       <text x="278" y="132" font-size="11" font-weight="700" fill="#2f6f63">STEP 02</text>
       <text x="278" y="156" font-size="14.5" font-weight="700" fill="#241f19">共享 Agent 执行</text>
       <text x="278" y="180" font-size="11.5" fill="#241f19">严格不传参考答案</text>
-      <text x="278" y="198" font-size="11" fill="#4a4238">与线上路径完全一致</text>
+      <text x="278" y="198" font-size="11" fill="#4a4238">复用普通问答的 Agent</text>
 
       <line x1="458" y1="159" x2="480" y2="159" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
 
       <rect x="484" y="106" width="196" height="106" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
       <rect x="484" y="106" width="196" height="5" rx="2.5" fill="#b07a24"/>
       <text x="500" y="132" font-size="11" font-weight="700" fill="#b07a24">STEP 03</text>
-      <text x="500" y="156" font-size="14.5" font-weight="700" fill="#241f19">确定性规则 (19/20)</text>
+      <text x="500" y="156" font-size="14.5" font-weight="700" fill="#241f19">确定性规则</text>
       <text x="500" y="180" font-size="11.5" fill="#4a4238">校验结构、状态与澄清出口</text>
-      <text x="500" y="198" font-size="11" fill="#6b6155">硬性断言快速暴露回归</text>
+      <text x="500" y="198" font-size="11" fill="#6b6155">P42 有 19/20 例通过</text>
     </g>
 
     <!-- 折返连线 -->
@@ -58,8 +58,8 @@
       <rect x="262" y="262" width="196" height="114" rx="11" fill="#fffdf7" stroke="#d8cfbe"/>
       <text x="278" y="286" font-size="11" font-weight="700" fill="#3b5b7a">STEP 05</text>
       <text x="278" y="310" font-size="14.5" font-weight="700" fill="#241f19">报告与账本</text>
-      <text x="278" y="332" font-size="11.5" fill="#241f19">253 次物理请求记录</text>
-      <text x="278" y="352" font-size="11" fill="#4a4238">passed=null 待人工裁决</text>
+      <text x="278" y="332" font-size="11.5" fill="#241f19">P42 账本：253 次物理请求</text>
+      <text x="278" y="352" font-size="11" fill="#4a4238">顶层 passed=null</text>
 
       <line x1="458" y1="319" x2="480" y2="319" stroke="#8a7f70" stroke-width="1.5" marker-end="url(#ec-p-arrow)"/>
 

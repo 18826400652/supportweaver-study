@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">R1 回合消费与会话恢复</title>
+  <desc id="desc">按原请求定位回合，再按会话 ID 验证历史。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">R1 回合消费与会话恢复</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">应用 11bd448 · 框架 62ea0c4</text>
+    <g stroke="#355565" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M600 249V296"/>
+      <path d="M600 436V483"/>
+    </g>
+    <rect x="165" y="120" width="870" height="128" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="179" text-anchor="middle" font-size="30" font-weight="bold">按原请求 ID 查询</text>
+    <text x="600" y="216" text-anchor="middle" font-size="25">X2 本机 SQLite · F6 可信读回与回包校验</text>
+    <rect x="165" y="307" width="870" height="128" rx="16" fill="#eaf6f1" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="366" text-anchor="middle" font-size="30" font-weight="bold">消费当前回合</text>
+    <text x="600" y="403" text-anchor="middle" font-size="25">应用并渲染 · 尝试清持久待定记录</text>
+    <rect x="165" y="494" width="870" height="128" rx="16" fill="#fff5dd" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="553" text-anchor="middle" font-size="30" font-weight="bold">按会话 ID 读取历史</text>
+    <text x="600" y="590" text-anchor="middle" font-size="25">另行校验完整会话 · 处理恢复结果</text>
+  </g>
+</svg>

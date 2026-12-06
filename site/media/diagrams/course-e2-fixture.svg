@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">07B/07C 从夹具到验收观察</title>
+  <desc id="desc">划定夹具、被测区间与观察点。</desc>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">07B/07C 从夹具到验收观察</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">应用 11bd448 · 框架 62ea0c4</text>
+    <rect x="92" y="115" width="1016" height="147" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="168" font-size="32" font-weight="bold">固定夹具</text>
+    <text x="128" y="214" font-size="25">独立临时库 · 资料版本 · 固定传输</text>
+    <rect x="92" y="295" width="1016" height="147" rx="16" fill="#eaf6f1" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="348" font-size="32" font-weight="bold">选定被测区间</text>
+    <text x="128" y="394" font-size="25">绑定 · 回合 · 重读</text>
+    <rect x="92" y="475" width="1016" height="147" rx="16" fill="#fff5dd" stroke="#89aabe" stroke-width="2"/>
+    <text x="128" y="528" font-size="32" font-weight="bold">保留可对照的观察</text>
+    <text x="128" y="574" font-size="25">DTO 或状态 · 调用差 · 持久记录</text>
+  </g>
+</svg>

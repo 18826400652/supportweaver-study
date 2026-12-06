@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">W3 同一条菜谱请求的往返</title>
+  <desc id="desc">左列从浏览器发出请求后走到框架，右列从框架记录走回浏览器。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">W3 同一条菜谱请求的往返</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">应用 11bd448 · 框架 62ea0c4</text>
+    <text x="52" y="137" font-size="31" font-weight="bold">出程</text>
+    <text x="630" y="137" font-size="31" font-weight="bold">返程</text>
+    <g stroke-width="2" stroke="#89aabe">
+      <rect x="52" y="166" width="518" height="117" rx="15" fill="#e7f1f9"/>
+      <rect x="52" y="330" width="518" height="117" rx="15" fill="#eaf6f1"/>
+      <rect x="52" y="494" width="518" height="117" rx="15" fill="#eaf6f1"/>
+      <rect x="630" y="166" width="518" height="117" rx="15" fill="#eaf6f1"/>
+      <rect x="630" y="330" width="518" height="117" rx="15" fill="#eaf6f1"/>
+      <rect x="630" y="494" width="518" height="117" rx="15" fill="#e7f1f9"/>
+    </g>
+    <g stroke="#355565" fill="none" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M311 284v35"/>
+      <path d="M311 448v35"/>
+      <path d="M889 284v35"/>
+      <path d="M889 448v35"/>
+    </g>
+    <g font-size="29" font-weight="bold">
+      <text x="80" y="209">浏览器冻结输入</text>
+      <text x="80" y="373">HTTP 校验与应用装配</text>
+      <text x="80" y="537">框架登记与执行</text>
+      <text x="658" y="209">框架保存与收口</text>
+      <text x="658" y="373">应用可信读回</text>
+      <text x="658" y="537">浏览器校验与消费</text>
+    </g>
+    <g font-size="25">
+      <text x="80" y="251">保留原请求 ID · 发出 POST</text>
+      <text x="80" y="415">构造框架请求 · 服务端上下文</text>
+      <text x="80" y="579">应用与框架同进程 · 可选模型出站</text>
+      <text x="658" y="251">完整回合记录</text>
+      <text x="658" y="415">转换公开 DTO · HTTP 返回</text>
+      <text x="658" y="579">应用回合 · 纯文本渲染</text>
+      <text x="52" y="670">源码推演 · 以「糖拌西红柿怎么做」为例</text>
+    </g>
+  </g>
+</svg>

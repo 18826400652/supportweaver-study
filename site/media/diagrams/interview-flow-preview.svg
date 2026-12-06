@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="if-p-title if-p-desc">
   <title id="if-p-title">06 离线演示与面试讲述路径（预览）</title>
-  <desc id="if-p-desc">展示 1 分钟架构介绍、3 分钟离线演示、2 分钟排障故事与 1 分钟取舍与已知限制的四段讲述节奏。</desc>
+  <desc id="if-p-desc">展示 1 分钟架构介绍、3 分钟离线演示、2 分钟排障故事与 1 分钟取舍与已知限制的四段讲述节奏。缺少隔离运行库时，列现场步骤，标历史材料。</desc>
   <defs>
     <marker id="if-p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -75,9 +75,9 @@
       <text x="556" y="136" font-size="11" font-weight="700" fill="#b07a24">04 · 1 分钟</text>
       <text x="556" y="162" font-size="16" font-weight="700" fill="#241f19">取舍与限制</text>
       <rect x="556" y="182" width="110" height="176" rx="8" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.35"/>
-      <text x="566" y="210" font-size="11.5" font-weight="700" fill="#b07a24">无 .local 时</text>
-      <text x="566" y="234" font-size="11" fill="#241f19">切换单元测试</text>
-      <text x="566" y="254" font-size="11" fill="#241f19">与历史冻结摘录</text>
+      <text x="566" y="210" font-size="11.5" font-weight="700" fill="#b07a24">缺少隔离运行库时</text>
+      <text x="566" y="234" font-size="11" fill="#241f19">列现场步骤</text>
+      <text x="566" y="254" font-size="11" fill="#241f19">标历史材料</text>
       <text x="566" y="290" font-size="11" fill="#4a4238">坦诚说明边界</text>
       <text x="566" y="310" font-size="11" fill="#4a4238">与已知未决项</text>
     </g>

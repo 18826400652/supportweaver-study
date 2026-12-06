@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">X2 从仓储到本机 SQLite 登记</title>
+  <desc id="desc">一次读事务后按是否命中处理，未命中才会进入写事务。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">X2 从仓储到本机 SQLite 登记</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">框架 62ea0c4</text>
+    <g stroke-width="2" stroke="#89aabe">
+      <rect x="320" y="115" width="560" height="116" rx="15" fill="#e7f1f9"/>
+      <rect x="52" y="320" width="498" height="241" rx="15" fill="#eaf6f1"/>
+      <rect x="650" y="320" width="498" height="241" rx="15" fill="#fff5dd"/>
+    </g>
+    <g stroke="#355565" fill="none" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M600 233v45H301v31"/>
+      <path d="M600 278h299v31"/>
+    </g>
+    <g font-size="29" font-weight="bold">
+      <text x="352" y="161">读事务 · SELECT</text>
+      <text x="84" y="374">命中已有行</text>
+      <text x="682" y="374">未命中 · 验证候选后写入</text>
+    </g>
+    <g font-size="25">
+      <text x="352" y="199">查询键：subject_id + request_id</text>
+      <text x="84" y="421">退出读事务后比较</text>
+      <text x="84" y="461">kind / scope / payload_hash</text>
+      <text x="84" y="503">复用或冲突 · 无 INSERT</text>
+      <text x="682" y="421">写事务 · 尝试 INSERT</text>
+      <text x="682" y="461">争用落败 · 同一事务重读</text>
+      <text x="682" y="503">退出后比较胜出行</text>
+      <text x="52" y="670">源码推演 · 仅实际插入产生创建标记</text>
+    </g>
+  </g>
+</svg>

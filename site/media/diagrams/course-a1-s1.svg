@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">S1 系统全景与边界</title>
+  <desc id="desc">操作者和来源文档提供输入。本机软件使用本机持久化与外部模型。学习站和示例 API 各有独立职责。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="56" y="64" font-size="38" font-weight="bold">S1 系统全景与边界</text>
+    <text x="1144" y="62" text-anchor="end" font-size="23">原首版 · 9ebda1f</text>
+    <rect x="335" y="122" width="530" height="435" rx="22" fill="#eaf6f1" stroke="#487868" stroke-width="2" stroke-dasharray="8 7"/>
+    <text x="367" y="172" font-size="27" font-weight="bold">本机运行环境</text>
+    <g stroke="#80a99b" stroke-width="2" fill="#fff">
+      <rect x="377" y="228" width="446" height="130" rx="15"/>
+      <rect x="377" y="438" width="208" height="76" rx="12"/>
+      <rect x="615" y="438" width="208" height="76" rx="12"/>
+    </g>
+    <g stroke="#97adba" stroke-width="2" fill="#fff">
+      <rect x="40" y="215" width="245" height="102" rx="12"/>
+      <rect x="40" y="357" width="245" height="102" rx="12"/>
+      <rect x="915" y="236" width="245" height="102" rx="12" fill="#fff5dd"/>
+      <rect x="40" y="599" width="530" height="85" rx="12"/>
+      <rect x="630" y="599" width="530" height="85" rx="12"/>
+    </g>
+    <g stroke="#355565" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M286 265h81"/>
+      <path d="M286 407h29v-76h52"/>
+      <path d="M824 286h81"/>
+      <path d="M481 359v69"/>
+      <path d="M719 359v69"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="29" font-weight="bold">
+        <text x="163" y="254">操作者</text><text x="163" y="397">来源文档</text>
+        <text x="600" y="280">SupportWeaver</text><text x="1038" y="275">外部模型</text>
+      </g>
+      <g font-size="23">
+        <text x="163" y="288">命令 / HTTP 请求</text><text x="163" y="430">作为知识材料导入</text>
+        <text x="600" y="323">建库 / 问答 / 评测</text><text x="1038" y="308">生成、向量与评分</text>
+        <text x="481" y="486">SQLite 状态</text><text x="719" y="486">文件制品</text>
+        <text x="305" y="634">静态学习站</text><text x="305" y="664">托管讲义、题库与图册</text>
+        <text x="895" y="634">示例产品 API</text><text x="895" y="664">验证接口与文档契约</text>
+      </g>
+    </g>
+  </g>
+</svg>

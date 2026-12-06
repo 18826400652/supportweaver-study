@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="if-f-title if-f-desc">
   <title id="if-f-title">06 离线演示与面试讲述路径</title>
-  <desc id="if-f-desc">完整展示 7 分钟面试与离线演示路径：1 分钟架构介绍、3 分钟离线演示（澄清、run_id 状态查询、历史 v2 引用）、2 分钟排障故事（P35 到 P36、P42、P43）以及 1 分钟取舍与已知限制（无 .local 时切单测与历史摘录）。</desc>
+  <desc id="if-f-desc">完整展示 7 分钟面试与离线演示路径：1 分钟架构介绍、3 分钟离线演示（有隔离运行库时执行澄清与 run_id 状态查询，v2 引用使用历史证据）、2 分钟排障故事（从 P35 执行中断、P36 调整提示，到 P42 完成两轮、P43 只读复核）以及 1 分钟取舍与已知限制（标出哪些现场执行、哪些取自历史）。</desc>
   <defs>
     <marker id="if-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -12,7 +12,7 @@
 
   <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif">
     <text x="48" y="72" font-size="30" font-weight="700" fill="#241f19">06 离线演示与面试讲述路径</text>
-    <text x="48" y="102" font-size="15" fill="#6b6155">全程 7 分钟离线可复现路线：先立全局架构，再用运行证据与排障故事验证工程深度</text>
+    <text x="48" y="102" font-size="15" fill="#6b6155">7 分钟讲架构、离线演示和排障，标明现场执行与历史材料</text>
 
     <!-- 顶部时间轴条 -->
     <rect x="48" y="126" width="1104" height="32" rx="8" fill="#fffdf7" stroke="#d8cfbe"/>
@@ -58,12 +58,12 @@
       <text x="354" y="248" font-size="21" font-weight="700" fill="#241f19">离线演示</text>
 
       <rect x="354" y="276" width="224" height="100" rx="10" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
-      <text x="372" y="304" font-size="14.5" font-weight="700" fill="#2f6f63">1. 确定性澄清</text>
-      <text x="372" y="330" font-size="12.5" fill="#241f19">• 缺版本 / v99 直接澄清</text>
+      <text x="372" y="304" font-size="14.5" font-weight="700" fill="#2f6f63">1. 有隔离库时演示澄清</text>
+      <text x="372" y="330" font-size="12.5" fill="#241f19">• 发送一条未指定版本的问题</text>
       <text x="372" y="352" font-size="12.5" fill="#4a4238">• kind=clarification, usage=null</text>
 
       <rect x="354" y="392" width="224" height="100" rx="10" fill="#eef6f4" stroke="#2f6f63" stroke-opacity="0.45"/>
-      <text x="372" y="420" font-size="14.5" font-weight="700" fill="#2f6f63">2. run_id 状态查询</text>
+      <text x="372" y="420" font-size="14.5" font-weight="700" fill="#2f6f63">2. 查询当次 run_id</text>
       <text x="372" y="446" font-size="12.5" fill="#241f19">• 从 RunStore 读取运行终态</text>
       <text x="372" y="468" font-size="12.5" fill="#4a4238">• 核对 SUCCEEDED 与账本计数</text>
 
@@ -71,7 +71,7 @@
       <text x="372" y="536" font-size="14.5" font-weight="700" fill="#2f6f63">3. 历史 v2 引用回溯</text>
       <text x="372" y="562" font-size="12.5" fill="#241f19">• 展示 v2 回答的 evidence_id</text>
       <text x="372" y="584" font-size="12.5" fill="#4a4238">• 回溯至冻结 raw_ref 原文</text>
-      <text x="372" y="606" font-size="12" fill="#6b6155">• 验证版本隔离真实有效</text>
+      <text x="372" y="606" font-size="12" fill="#6b6155">• 核对该条历史引用的出处</text>
     </g>
 
     <line x1="600" y1="415" x2="628" y2="415" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#if-f-arrow)"/>
@@ -85,26 +85,26 @@
 
       <rect x="654" y="276" width="212" height="64" rx="9" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.45"/>
       <text x="670" y="302" font-size="14" font-weight="700" fill="#a3451f">P35</text>
-      <text x="670" y="324" font-size="12.5" fill="#241f19">暴露现象与版本/状态异常</text>
+      <text x="670" y="324" font-size="12.5" fill="#241f19">用完检索额度，首轮中断</text>
 
       <line x1="760" y1="340" x2="760" y2="358" stroke="#8a7f70" stroke-width="1.6" marker-end="url(#if-f-arrow)"/>
 
       <rect x="654" y="362" width="212" height="64" rx="9" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.45"/>
       <text x="670" y="388" font-size="14" font-weight="700" fill="#a3451f">P36</text>
-      <text x="670" y="410" font-size="12.5" fill="#241f19">顺着账本与日志缩小范围</text>
+      <text x="670" y="410" font-size="12.5" fill="#241f19">调整提示，限制重复检索</text>
 
       <line x1="760" y1="426" x2="760" y2="444" stroke="#8a7f70" stroke-width="1.6" marker-end="url(#if-f-arrow)"/>
 
       <rect x="654" y="448" width="212" height="64" rx="9" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.45"/>
       <text x="670" y="474" font-size="14" font-weight="700" fill="#a3451f">P42</text>
-      <text x="670" y="496" font-size="12.5" fill="#241f19">定位运行时与边界条件根因</text>
+      <text x="670" y="496" font-size="12.5" fill="#241f19">完成两轮，通过自动规则</text>
 
       <line x1="760" y1="512" x2="760" y2="530" stroke="#8a7f70" stroke-width="1.6" marker-end="url(#if-f-arrow)"/>
 
       <rect x="654" y="534" width="212" height="88" rx="9" fill="#fdf5ef" stroke="#a3451f" stroke-opacity="0.6"/>
       <text x="670" y="560" font-size="14" font-weight="700" fill="#a3451f">P43</text>
-      <text x="670" y="582" font-size="12.5" fill="#241f19">补齐修复与回归测试</text>
-      <text x="670" y="604" font-size="12" fill="#4a4238">形成可复现排障闭环</text>
+      <text x="670" y="582" font-size="12.5" fill="#241f19">只读对照 P42 答复和原文</text>
+      <text x="670" y="604" font-size="12" fill="#4a4238">记录首轮答复的遗漏</text>
     </g>
 
     <line x1="888" y1="415" x2="916" y2="415" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#if-f-arrow)"/>
@@ -117,11 +117,11 @@
       <text x="942" y="248" font-size="21" font-weight="700" fill="#241f19">取舍与已知限制</text>
 
       <rect x="942" y="276" width="188" height="148" rx="10" fill="#faf4e8" stroke="#b07a24" stroke-opacity="0.45"/>
-      <text x="958" y="306" font-size="14.5" font-weight="700" fill="#b07a24">无 .local 凭证时</text>
-      <text x="958" y="334" font-size="12.5" fill="#241f19">• 切换至单元测试套件</text>
-      <text x="958" y="358" font-size="12.5" fill="#241f19">• 结合历史冻结摘录</text>
-      <text x="958" y="382" font-size="12.5" fill="#4a4238">• 仍可完整验证行为契约</text>
-      <text x="958" y="406" font-size="12" fill="#6b6155">不依赖现场外部模型调用</text>
+      <text x="958" y="306" font-size="14.5" font-weight="700" fill="#b07a24">缺少隔离运行库时</text>
+      <text x="958" y="334" font-size="12.5" fill="#241f19">• 先列现场可验证的步骤</text>
+      <text x="958" y="358" font-size="12.5" fill="#241f19">• 标出哪些要用历史材料</text>
+      <text x="958" y="382" font-size="12.5" fill="#4a4238">• 作答后查看替代路线</text>
+      <text x="958" y="406" font-size="12" fill="#6b6155">另行确认现场依赖条件</text>
 
       <rect x="942" y="444" width="188" height="178" rx="10" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="958" y="474" font-size="14.5" font-weight="700" fill="#241f19">坦诚说明边界</text>

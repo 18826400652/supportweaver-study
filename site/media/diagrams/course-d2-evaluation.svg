@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">原 05 规则评分与人工复核</title>
+  <desc id="desc">评测记录与逐句证据需要分别阅读。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10z" fill="#355565"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="#f5f8fa"/>
+  <g font-family="sans-serif" fill="#173342">
+    <text x="52" y="65" font-size="38" font-weight="bold">原 05 规则评分与人工复核</text>
+    <text x="1148" y="65" text-anchor="end" font-size="23">原版 9ebda1f</text>
+    <g stroke="#355565" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M600 315V411"/>
+    </g>
+    <rect x="125" y="146" width="950" height="168" rx="16" fill="#e7f1f9" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="225" text-anchor="middle" font-size="30" font-weight="bold">规则与评分</text>
+    <text x="600" y="262" text-anchor="middle" font-size="25">逐例的确定性断言 · 适用评分指标</text>
+    <rect x="125" y="422" width="950" height="168" rx="16" fill="#eaf6f1" stroke="#89aabe" stroke-width="2"/>
+    <text x="600" y="501" text-anchor="middle" font-size="30" font-weight="bold">报告与人工复核</text>
+    <text x="600" y="538" text-anchor="middle" font-size="25">观察汇总 · 将答复陈述逐句对照冻结来源</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="kv-f-title kv-f-desc">
   <title id="kv-f-title">03 知识版本与证据溯源链</title>
-  <desc id="kv-f-desc">完整展示冻结来源快照、切分与向量缓存、知识版本生成、活动指针切换（失败不回退磁盘文件），以及在线 retrieve 到 citation.evidence_id 和 frozen raw_ref 的回溯链路。</desc>
+  <desc id="kv-f-desc">展示来源快照保存原始字节并记录 raw_ref、切分规范化文本并保留来源位置、向量缓存、知识版本生成与活动指针切换，以及引用沿 citation.evidence_id 和 raw_ref 回查冻结原文。</desc>
   <defs>
     <marker id="kv-f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7f70"/>
@@ -24,14 +24,14 @@
       <text x="90" y="220" font-size="16" font-weight="700" fill="#241f19">1. 冻结来源快照</text>
       <text x="90" y="248" font-size="13" fill="#4a4238">• source_snapshot_id</text>
       <text x="90" y="272" font-size="13" fill="#4a4238">• 全量文件 SHA-256 摘要</text>
-      <text x="90" y="296" font-size="13" fill="#6b6155">• 输入集冻结，禁止原地篡改</text>
+      <text x="90" y="296" font-size="13" fill="#6b6155">• 保存原始字节，记录 raw_ref</text>
 
       <line x1="308" y1="259" x2="338" y2="259" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
 
       <rect x="342" y="190" width="236" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="360" y="220" font-size="16" font-weight="700" fill="#241f19">2. 切分与向量缓存</text>
-      <text x="360" y="248" font-size="13" fill="#4a4238">• 文档切分并生成 raw_ref</text>
-      <text x="360" y="272" font-size="13" fill="#4a4238">• 按内容哈希命中向量缓存</text>
+      <text x="360" y="248" font-size="13" fill="#4a4238">• 切分规范化文本，保留来源位置</text>
+      <text x="360" y="272" font-size="13" fill="#4a4238">• 向量缓存匹配文本哈希与处理设置</text>
       <text x="360" y="296" font-size="13" fill="#6b6155">• 避免重复编码相同片段</text>
 
       <line x1="578" y1="259" x2="608" y2="259" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
@@ -70,9 +70,9 @@
 
       <rect x="436" y="484" width="328" height="138" rx="12" fill="#f5f0e6" stroke="#d8cfbe"/>
       <text x="458" y="514" font-size="16" font-weight="700" fill="#241f19">6. citation.evidence_id</text>
-      <text x="458" y="542" font-size="13" fill="#4a4238">• AnswerResult 必须附带结构化引用</text>
-      <text x="458" y="566" font-size="13" fill="#4a4238">• 校验 evidence_id 属于本轮检索集合</text>
-      <text x="458" y="590" font-size="13" fill="#6b6155">• 防止模型凭空编造未检索到的来源</text>
+      <text x="458" y="542" font-size="13" fill="#4a4238">• 答复引用证据时填写 evidence_id</text>
+      <text x="458" y="566" font-size="13" fill="#4a4238">• 校验它是否对应本轮提交的证据</text>
+      <text x="458" y="590" font-size="13" fill="#6b6155">• 无需检索的澄清可以没有引用</text>
 
       <line x1="764" y1="553" x2="796" y2="553" stroke="#8a7f70" stroke-width="1.8" marker-end="url(#kv-f-arrow)"/>
 
